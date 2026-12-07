@@ -1,0 +1,12 @@
+{
+  "protocolVersion": 1,
+  "messageId": "00000000-0000-4000-8000-000000000009",
+  "sessionId": "10000000-0000-4000-8000-000000000001",
+  "sequence": 8,
+  "sentAt": "2026-08-13T02:00:05.000Z",
+  "type": "command.enter",
+  "payload": {
+    "gesture": "confirmed_double_press",
+    "gestureId": "50000000-0000-4000-8000-000000000001"
+  }
+}

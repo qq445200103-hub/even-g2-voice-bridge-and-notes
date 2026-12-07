@@ -1,0 +1,13 @@
+{
+  "protocolVersion": 2,
+  "messageId": "70000000-0000-4000-8000-000000000006",
+  "sessionId": "10000000-0000-4000-8000-000000000001",
+  "sequence": 1,
+  "sentAt": "2026-08-13T02:00:00.000Z",
+  "type": "hello",
+  "payload": {
+    "role": "even-hub-plugin",
+    "appVersion": "0.1.0",
+    "supportedProtocolVersions": [2]
+  }
+}

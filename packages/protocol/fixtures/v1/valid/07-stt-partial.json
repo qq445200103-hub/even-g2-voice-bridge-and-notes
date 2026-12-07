@@ -1,0 +1,14 @@
+{
+  "protocolVersion": 1,
+  "messageId": "00000000-0000-4000-8000-000000000007",
+  "sessionId": "10000000-0000-4000-8000-000000000001",
+  "sequence": 6,
+  "sentAt": "2026-08-13T02:00:04.200Z",
+  "type": "stt.partial",
+  "payload": {
+    "utteranceId": "40000000-0000-4000-8000-000000000001",
+    "text": "这是预览",
+    "language": "zh-CN",
+    "revision": 1
+  }
+}

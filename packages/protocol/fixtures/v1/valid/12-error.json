@@ -1,0 +1,14 @@
+{
+  "protocolVersion": 1,
+  "messageId": "00000000-0000-4000-8000-000000000012",
+  "sessionId": "10000000-0000-4000-8000-000000000001",
+  "sequence": 3,
+  "sentAt": "2026-08-13T02:00:06.200Z",
+  "type": "error",
+  "payload": {
+    "code": "FOCUS_CHANGED",
+    "message": "Focus no longer matches the guarded insertion target.",
+    "retryable": false,
+    "relatedMessageId": "00000000-0000-4000-8000-000000000010"
+  }
+}

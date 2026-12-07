@@ -1,0 +1,21 @@
+{
+  "package_id": "com.evenvoicebridge.hub",
+  "edition": "202601",
+  "name": "Even Voice Bridge",
+  "version": "0.5.1",
+  "min_app_version": "2.2.6",
+  "min_sdk_version": "0.0.13",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "g2-microphone",
+      "desc": "仅在用户通过确认单击进入 Recording 时采集 Even G2 麦克风音频。"
+    },
+    {
+      "name": "network",
+      "desc": "Connect only to the user's private-LAN Windows Voice Bridge.",
+      "whitelist": ["ws://localhost:43127"]
+    }
+  ],
+  "supported_languages": ["zh", "en"]
+}

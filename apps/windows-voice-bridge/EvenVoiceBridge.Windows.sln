@@ -1,0 +1,36 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EvenVoiceBridge.Core", "src\EvenVoiceBridge.Core\EvenVoiceBridge.Core.csproj", "{452ED8A7-3212-47E2-ABCF-729205960031}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EvenVoiceBridge.Windows", "src\EvenVoiceBridge.Windows\EvenVoiceBridge.Windows.csproj", "{4CE62504-03DA-4CB9-B14C-49629251EA0C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EvenVoiceBridge.Simulator", "tools\EvenVoiceBridge.Simulator\EvenVoiceBridge.Simulator.csproj", "{B81372BE-69AC-43B4-A77A-62B37C476878}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EvenVoiceBridge.Core.Tests", "tests\EvenVoiceBridge.Core.Tests\EvenVoiceBridge.Core.Tests.csproj", "{3C49C9D8-0305-4922-B2EC-11B333F0675A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{452ED8A7-3212-47E2-ABCF-729205960031}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{452ED8A7-3212-47E2-ABCF-729205960031}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{452ED8A7-3212-47E2-ABCF-729205960031}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{452ED8A7-3212-47E2-ABCF-729205960031}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4CE62504-03DA-4CB9-B14C-49629251EA0C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4CE62504-03DA-4CB9-B14C-49629251EA0C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4CE62504-03DA-4CB9-B14C-49629251EA0C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4CE62504-03DA-4CB9-B14C-49629251EA0C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B81372BE-69AC-43B4-A77A-62B37C476878}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B81372BE-69AC-43B4-A77A-62B37C476878}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B81372BE-69AC-43B4-A77A-62B37C476878}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B81372BE-69AC-43B4-A77A-62B37C476878}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C49C9D8-0305-4922-B2EC-11B333F0675A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C49C9D8-0305-4922-B2EC-11B333F0675A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C49C9D8-0305-4922-B2EC-11B333F0675A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C49C9D8-0305-4922-B2EC-11B333F0675A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

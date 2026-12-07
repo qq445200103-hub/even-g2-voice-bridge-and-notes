@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://even-voice-bridge.local/schema/v1/envelope.schema.json",
+  "title": "Even Voice Bridge WebSocket Protocol v1 Envelope",
+  "description": "Canonical schema for every Even Voice Bridge protocol v1 message. Raw audio and arbitrary executable input are intentionally absent.",
+  "allOf": [
+    { "$ref": "#/$defs/envelope" },
+    {
+      "oneOf": [
+        { "$ref": "#/$defs/helloMessage" },
+        { "$ref": "#/$defs/authMessage" },
+        { "$ref": "#/$defs/pairRequestMessage" },
+        { "$ref": "#/$defs/pairAcceptMessage" },
+        { "$ref": "#/$defs/recordingStartedMessage" },
+        { "$ref": "#/$defs/recordingStoppedMessage" },
+        { "$ref": "#/$defs/sttPartialMessage" },
+        { "$ref": "#/$defs/textFinalMessage" },
+        { "$ref": "#/$defs/commandEnterMessage" },
+        { "$ref": "#/$defs/commandDeleteLastMessage" },
+        { "$ref": "#/$defs/ackMessage" },
+        { "$ref": "#/$defs/errorMessage" },
+        { "$ref": "#/$defs/pingMessage" },
+        { "$ref": "#/$defs/pongMessage" }
+      ]
+    }
+  ],
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "utcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 35,
+      "pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"
+    },
+    "token": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 256,
+      "pattern": "^[A-Za-z0-9._~-]+$"
+    },
+    "envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocolVersion",
+        "messageId",
+        "sessionId",
+        "sequence",
+        "sentAt",
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "protocolVersion": { "const": 1 },
+        "messageId": { "$ref": "#/$defs/uuid" },
+        "sessionId": { "$ref": "#/$defs/uuid" },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sentAt": { "$ref": "#/$defs/utcTimestamp" },
+        "type": {
+          "enum": [
+            "hello",
+            "auth",
+            "pair.request",
+            "pair.accept",
+            "recording.started",
+            "recording.stopped",
+            "stt.partial",
+            "text.final",
+            "command.enter",
+            "command.delete_last",
+            "ack",
+            "error",
+            "ping",
+            "pong"
+          ]
+        },
+        "payload": { "type": "object" }
+      }
+    },
+    "helloPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "appVersion", "supportedProtocolVersions"],
+      "properties": {
+        "role": { "enum": ["even-hub-plugin", "windows-voice-bridge"] },
+        "appVersion": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "supportedProtocolVersions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "authPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "token"],
+      "properties": {
+        "method": { "enum": ["paired-token", "pairing-token"] },
+        "token": { "$ref": "#/$defs/token" }
+      }
+    },
+    "pairRequestPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clientInstanceId", "clientName"],
+      "properties": {
+        "clientInstanceId": { "$ref": "#/$defs/uuid" },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "\\S" }
+      }
+    },
+    "pairAcceptPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pairingId", "pairingToken", "acceptedAt"],
+      "properties": {
+        "pairingId": { "$ref": "#/$defs/uuid" },
+        "pairingToken": { "$ref": "#/$defs/token" },
+        "acceptedAt": { "$ref": "#/$defs/utcTimestamp" }
+      }
+    },
+    "recordingStartedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["utteranceId", "startedAt"],
+      "properties": {
+        "utteranceId": { "$ref": "#/$defs/uuid" },
+        "startedAt": { "$ref": "#/$defs/utcTimestamp" }
+      }
+    },
+    "recordingStoppedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["utteranceId", "stoppedAt", "reason"],
+      "properties": {
+        "utteranceId": { "$ref": "#/$defs/uuid" },
+        "stoppedAt": { "$ref": "#/$defs/utcTimestamp" },
+        "reason": { "enum": ["released", "user_stopped", "cancelled", "capture_error"] }
+      }
+    },
+    "sttPartialPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["utteranceId", "text", "language", "revision"],
+      "properties": {
+        "utteranceId": { "$ref": "#/$defs/uuid" },
+        "text": { "type": "string", "maxLength": 8192 },
+        "language": { "$ref": "#/$defs/language" },
+        "revision": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "textFinalPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["utteranceId", "text", "language"],
+      "properties": {
+        "utteranceId": { "$ref": "#/$defs/uuid" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 32768, "pattern": "\\S" },
+        "language": { "$ref": "#/$defs/language" }
+      }
+    },
+    "commandEnterPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gesture", "gestureId"],
+      "properties": {
+        "gesture": { "const": "confirmed_double_press" },
+        "gestureId": { "$ref": "#/$defs/uuid" }
+      }
+    },
+    "commandDeleteLastPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gesture", "gestureId", "targetMessageId", "strategy"],
+      "properties": {
+        "gesture": { "const": "double_press" },
+        "gestureId": { "$ref": "#/$defs/uuid" },
+        "targetMessageId": { "$ref": "#/$defs/uuid" },
+        "strategy": { "const": "exact_last_insertion" }
+      }
+    },
+    "ackPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["acknowledgedMessageId", "status", "effect"],
+      "properties": {
+        "acknowledgedMessageId": { "$ref": "#/$defs/uuid" },
+        "status": { "enum": ["accepted", "applied", "ignored_duplicate", "rejected"] },
+        "effect": {
+          "enum": [
+            "none",
+            "authenticated",
+            "pairing_accepted",
+            "status_updated",
+            "preview_updated",
+            "text_inserted",
+            "enter_executed",
+            "delete_executed"
+          ]
+        }
+      }
+    },
+    "errorCode": {
+      "enum": [
+        "UNAUTHORIZED",
+        "VERSION_MISMATCH",
+        "INVALID_MESSAGE",
+        "OUT_OF_ORDER",
+        "DUPLICATE",
+        "UNSAFE_ACTION",
+        "STT_FAILED",
+        "FOCUS_CHANGED",
+        "INTERNAL_ERROR"
+      ]
+    },
+    "errorPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "retryable"],
+      "properties": {
+        "code": { "$ref": "#/$defs/errorCode" },
+        "message": { "type": "string", "minLength": 1, "maxLength": 256, "pattern": "\\S" },
+        "retryable": { "type": "boolean" },
+        "relatedMessageId": { "$ref": "#/$defs/uuid" }
+      }
+    },
+    "pingPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pingId"],
+      "properties": { "pingId": { "$ref": "#/$defs/uuid" } }
+    },
+    "pongPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pingId", "pingMessageId"],
+      "properties": {
+        "pingId": { "$ref": "#/$defs/uuid" },
+        "pingMessageId": { "$ref": "#/$defs/uuid" }
+      }
+    },
+    "helloMessage": { "type": "object", "properties": { "type": { "const": "hello" }, "payload": { "$ref": "#/$defs/helloPayload" } } },
+    "authMessage": { "type": "object", "properties": { "type": { "const": "auth" }, "payload": { "$ref": "#/$defs/authPayload" } } },
+    "pairRequestMessage": { "type": "object", "properties": { "type": { "const": "pair.request" }, "payload": { "$ref": "#/$defs/pairRequestPayload" } } },
+    "pairAcceptMessage": { "type": "object", "properties": { "type": { "const": "pair.accept" }, "payload": { "$ref": "#/$defs/pairAcceptPayload" } } },
+    "recordingStartedMessage": { "type": "object", "properties": { "type": { "const": "recording.started" }, "payload": { "$ref": "#/$defs/recordingStartedPayload" } } },
+    "recordingStoppedMessage": { "type": "object", "properties": { "type": { "const": "recording.stopped" }, "payload": { "$ref": "#/$defs/recordingStoppedPayload" } } },
+    "sttPartialMessage": { "type": "object", "properties": { "type": { "const": "stt.partial" }, "payload": { "$ref": "#/$defs/sttPartialPayload" } } },
+    "textFinalMessage": { "type": "object", "properties": { "type": { "const": "text.final" }, "payload": { "$ref": "#/$defs/textFinalPayload" } } },
+    "commandEnterMessage": { "type": "object", "properties": { "type": { "const": "command.enter" }, "payload": { "$ref": "#/$defs/commandEnterPayload" } } },
+    "commandDeleteLastMessage": { "type": "object", "properties": { "type": { "const": "command.delete_last" }, "payload": { "$ref": "#/$defs/commandDeleteLastPayload" } } },
+    "ackMessage": { "type": "object", "properties": { "type": { "const": "ack" }, "payload": { "$ref": "#/$defs/ackPayload" } } },
+    "errorMessage": { "type": "object", "properties": { "type": { "const": "error" }, "payload": { "$ref": "#/$defs/errorPayload" } } },
+    "pingMessage": { "type": "object", "properties": { "type": { "const": "ping" }, "payload": { "$ref": "#/$defs/pingPayload" } } },
+    "pongMessage": { "type": "object", "properties": { "type": { "const": "pong" }, "payload": { "$ref": "#/$defs/pongPayload" } } }
+  }
+}

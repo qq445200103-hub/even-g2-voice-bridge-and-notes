@@ -1,0 +1,13 @@
+{
+  "protocolVersion": 1,
+  "messageId": "70000000-0000-4000-8000-000000000007",
+  "sessionId": "10000000-0000-4000-8000-000000000001",
+  "sequence": 1,
+  "sentAt": "2026-08-13T02:00:00.000Z",
+  "type": "error",
+  "payload": {
+    "code": "SOMETHING_NEW",
+    "message": "Unknown errors must not silently extend v1.",
+    "retryable": false
+  }
+}

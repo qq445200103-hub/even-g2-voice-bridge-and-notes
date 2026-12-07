@@ -1,0 +1,13 @@
+{
+  "protocolVersion": 1,
+  "messageId": "00000000-0000-4000-8000-000000000011",
+  "sessionId": "10000000-0000-4000-8000-000000000001",
+  "sequence": 2,
+  "sentAt": "2026-08-13T02:00:06.100Z",
+  "type": "ack",
+  "payload": {
+    "acknowledgedMessageId": "00000000-0000-4000-8000-000000000008",
+    "status": "applied",
+    "effect": "text_inserted"
+  }
+}

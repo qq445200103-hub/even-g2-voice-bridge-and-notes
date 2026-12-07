@@ -1,0 +1,25 @@
+{
+  "name": "@even-voice-bridge/even-hub-plugin",
+  "version": "0.5.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "test": "tsx --test test/*.test.ts",
+    "check": "npm run test && npm run build",
+    "pack:lan": "tsx scripts/pack-lan.ts"
+  },
+  "dependencies": {
+    "@even-voice-bridge/protocol": "file:../../packages/protocol",
+    "@evenrealities/even_hub_sdk": "0.0.13"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "0.1.13",
+    "@evenrealities/evenhub-simulator": "0.8.0",
+    "@types/node": "24.3.0",
+    "tsx": "4.20.4",
+    "typescript": "5.9.2",
+    "vite": "5.4.19"
+  }
+}

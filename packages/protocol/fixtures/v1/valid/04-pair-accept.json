@@ -1,0 +1,13 @@
+{
+  "protocolVersion": 1,
+  "messageId": "00000000-0000-4000-8000-000000000004",
+  "sessionId": "10000000-0000-4000-8000-000000000001",
+  "sequence": 1,
+  "sentAt": "2026-08-13T02:00:01.000Z",
+  "type": "pair.accept",
+  "payload": {
+    "pairingId": "30000000-0000-4000-8000-000000000001",
+    "pairingToken": "test-only-new-pairing-token-00000001",
+    "acceptedAt": "2026-08-13T02:00:01.000Z"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "protocolVersion": 1,
+  "messageId": "00000000-0000-4000-8000-000000000001",
+  "sessionId": "10000000-0000-4000-8000-000000000001",
+  "sequence": 1,
+  "sentAt": "2026-08-13T02:00:00.000Z",
+  "type": "auth",
+  "payload": {
+    "method": "paired-token",
+    "token": "test-only-paired-token-000000000001"
+  }
+}
